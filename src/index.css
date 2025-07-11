@@ -17,7 +17,7 @@
 } */
 @plugin "daisyui/theme" {
 	name: "sunset";
-	prefersdark: true;
+	default: true;
 	--color-base-100: #12191f;
 	--color-primary: #33bfbf;
 	--color-secondary: #00a8e8;

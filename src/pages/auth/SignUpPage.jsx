@@ -1,5 +1,7 @@
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import useAuth from "../../hooks/useAuth";
+import toast from "react-hot-toast";
 
 const SignUpPage = () => {
 	const {
@@ -8,8 +10,23 @@ const SignUpPage = () => {
 		reset,
 		formState: { errors },
 	} = useForm();
+	const { signUpWithEmailAndPassword } = useAuth();
+	const navigate = useNavigate();
 	const handleSignUp = (data) => {
-		reset();
+		const { email, password } = data;
+		signUpWithEmailAndPassword(email, password)
+			.then((authCredentials) => {
+				reset();
+				toast.success("Account created successfully");
+				setTimeout(() => {
+					navigate("/");
+				}, 2500);
+			})
+			.catch((error) => {
+				console.log(`${error.message} [${error.code}]`);
+				console.error("Firebase Auth Error:", error);
+				toast.error("Couldn't create account. Please try once more.");
+			});
 	};
 	return (
 		<main
@@ -20,8 +37,12 @@ const SignUpPage = () => {
 				id="signup-head"
 				className="space-y-1"
 			>
-				<h2 className="text-4xl font-semibold text-primary">Greetings</h2>
-				<p className="font-medium text-zinc-300">Create Account with TourNext</p>
+				<h2 className="text-4xl font-semibold text-primary">
+					Greetings
+				</h2>
+				<p className="font-medium text-zinc-300">
+					Create Account with TourNext
+				</p>
 			</div>
 			<div
 				id="signup-body"
@@ -34,7 +55,9 @@ const SignUpPage = () => {
 				>
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-neutral-300">Full Name</span>
+							<span className="label text-neutral-300">
+								Full Name
+							</span>
 							<input
 								type="text"
 								placeholder="Toor Next"
@@ -44,32 +67,40 @@ const SignUpPage = () => {
 							/>
 						</label>
 						{errors.full_name && (
-							<p className="text-error">{errors.full_name.message}</p>
+							<p className="text-error">
+								{errors.full_name.message}
+							</p>
 						)}
 					</div>
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-neutral-300">Username</span>
+							<span className="label text-neutral-300">
+								Username
+							</span>
 							<input
 								type="text"
 								placeholder="you_unique"
 								{...register("username", {
 									required: "Username is required",
 									pattern: {
-										value: /^[a-z0-9]+$/,
+										value: /^[a-zA-Z0-9]+$/,
 										message:
-											"Username can only contain lowercase letters and digits",
+											"Username can only contain letters and digits",
 									},
 								})}
 							/>
 						</label>
 						{errors.username && (
-							<p className="text-error">{errors.username.message}</p>
+							<p className="text-error">
+								{errors.username.message}
+							</p>
 						)}
 					</div>
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-neutral-300">Email</span>
+							<span className="label text-neutral-300">
+								Email
+							</span>
 							<input
 								type="email"
 								placeholder="you@example.com"
@@ -82,11 +113,15 @@ const SignUpPage = () => {
 								})}
 							/>
 						</label>
-						{errors.email && <p className="text-error">{errors.email.message}</p>}
+						{errors.email && (
+							<p className="text-error">{errors.email.message}</p>
+						)}
 					</div>
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-neutral-300">Password</span>
+							<span className="label text-neutral-300">
+								Password
+							</span>
 							<input
 								type="password"
 								placeholder="••••••••••••"
@@ -106,14 +141,18 @@ const SignUpPage = () => {
 											/[0-9]/.test(value) ||
 											"Password must contain at least 1 digit",
 										hasSymbol: (value) =>
-											/[!@#$%^&*.;'"<>`~\\/]/.test(value) ||
+											/[!@#$%^&*.;'"<>`~\\/]/.test(
+												value
+											) ||
 											"Password must contain at least 1 symbol",
 									},
 								})}
 							/>
 						</label>
 						{errors.password && (
-							<p className="text-error">{errors.password.message}</p>
+							<p className="text-error">
+								{errors.password.message}
+							</p>
 						)}
 					</div>
 					<button

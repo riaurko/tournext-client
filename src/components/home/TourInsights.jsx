@@ -1,3 +1,4 @@
+import OurTourGuides from "./OurTourGuides";
 import OurTours from "./OurTours";
 
 const TourInsights = () => {
@@ -37,6 +38,9 @@ const TourInsights = () => {
 					className="tab text-[1rem] font-medium !text-zinc-300"
 					aria-label="Our Tour Guides"
 				/>
+				<div className="tab-content bg-base-100 py-12 text-start">
+					<OurTourGuides />
+				</div>
 			</div>
 		</section>
 	);

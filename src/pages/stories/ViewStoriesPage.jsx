@@ -142,7 +142,8 @@ const ViewStoriesPage = () => {
 				</h2>
 				{/* Subtext */}
 				<p className="text-zinc-300 text-center">
-					Share your stories and moments while touring or guiding with the community.
+					Share your stories and moments while touring or guiding with
+					the community.
 				</p>
 			</div>
 			<div className="flex flex-wrap justify-center gap-4">

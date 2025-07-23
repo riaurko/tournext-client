@@ -68,7 +68,7 @@ const PostTourForm = () => {
 	return (
 		<form
 			id="post-tour-form"
-			className="space-y-8"
+			className="-mt-4 p-6 bg-base-300 rounded-3xl"
 			onSubmit={handleSubmit(handlePost)}
 		>
 			{/* Tour-related Information */}

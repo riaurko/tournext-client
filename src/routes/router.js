@@ -9,6 +9,7 @@ import PostTourPage from "../pages/tours/PostTourPage";
 import ViewToursPage from "../pages/tours/ViewToursPage";
 import ViewTourDetailsPage from "../pages/tours/ViewTourDetailsPage";
 import ViewStoriesPage from "../pages/stories/ViewStoriesPage";
+import DashboardLayout from "../layouts/DashboardLayout";
 
 const router = createBrowserRouter([
 	{
@@ -26,10 +27,6 @@ const router = createBrowserRouter([
 			{
 				path: "/tours",
 				Component: ViewToursPage,
-			},
-			{
-				path: "/tours/post",
-				Component: PostTourPage,
 			},
 			{
 				path: "/tours/details/:tour_id",
@@ -52,6 +49,16 @@ const router = createBrowserRouter([
 			{
 				path: "/auth/signup",
 				Component: SignUpPage,
+			},
+		],
+	},
+	{
+		path: "/",
+		Component: DashboardLayout,
+		children: [
+			{
+				path: "/dashboard/tours/post",
+				Component: PostTourPage,
 			},
 		],
 	},

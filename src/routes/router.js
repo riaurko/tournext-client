@@ -5,11 +5,12 @@ import AboutUsPage from "../pages/AboutUsPage";
 import AuthLayout from "../layouts/AuthLayout";
 import LoginPage from "../pages/auth/LoginPage";
 import SignUpPage from "../pages/auth/SignUpPage";
-import PostTourPage from "../pages/tours/PostTourPage";
+import PostTourPage from "../pages/dashboard/PostTourPage";
 import ViewToursPage from "../pages/tours/ViewToursPage";
 import ViewTourDetailsPage from "../pages/tours/ViewTourDetailsPage";
 import ViewStoriesPage from "../pages/stories/ViewStoriesPage";
 import DashboardLayout from "../layouts/DashboardLayout";
+import MyBookings from "../pages/dashboard/MyBookings";
 
 const router = createBrowserRouter([
 	{
@@ -59,6 +60,10 @@ const router = createBrowserRouter([
 			{
 				path: "/dashboard/tours/post",
 				Component: PostTourPage,
+			},
+			{
+				path: "/dashboard/my-bookings",
+				Component: MyBookings,
 			},
 		],
 	},

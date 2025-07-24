@@ -5,6 +5,7 @@ import { TbBrandGithub, TbMenu2 } from "react-icons/tb";
 import { useState } from "react";
 import useAuth from "../hooks/useAuth";
 import { motion } from "motion/react";
+import toast from "react-hot-toast";
 
 const NavBar = () => {
 	const [isShowMenu, setIsShowMenu] = useState(false);

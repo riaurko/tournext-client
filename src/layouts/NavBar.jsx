@@ -227,7 +227,7 @@ const NavBar = () => {
 									<img
 										src={user.photoURL}
 										alt="User Image"
-										className="size-10 border border-accent rounded-full"
+										className="size-10 border border-accent object-cover object-center rounded-full"
 										referrerPolicy="no-referrer"
 									/>
 								) : (
@@ -251,7 +251,7 @@ const NavBar = () => {
 									</p>
 								</li>
 								<li>
-									<Link to="/dashboard/profile">Profile</Link>
+									<Link to="/profile">Profile</Link>
 								</li>
 								<li>
 									<Link to="/dashboard">Dashboard</Link>

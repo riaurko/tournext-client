@@ -74,9 +74,13 @@ const ViewTourDetailsPage = () => {
 				{/* Core Information */}
 				<div className="space-y-4">
 					{/* Title */}
-					<h2 className="text-4xl font-semibold text-primary">{tour?.title}</h2>
+					<h2 className="text-4xl font-semibold text-primary">
+						{tour?.title}
+					</h2>
 					{/* Summary */}
-					<p className="text-lg text-zinc-200 max-w-5xl">{tour?.summary}</p>
+					<p className="text-lg text-zinc-200 max-w-5xl">
+						{tour?.summary}
+					</p>
 					{/* Key Information Points */}
 					<div className="max-w-5/6 flex flex-wrap items-center gap-x-8 gap-y-2 font-medium">
 						{/* Tour Type */}
@@ -189,14 +193,18 @@ const ViewTourDetailsPage = () => {
 								</span>
 								<h6>{dayInfo.title}</h6>
 							</div>
-							<div className="collapse-content">{dayInfo.description}</div>
+							<div className="collapse-content">
+								{dayInfo.description}
+							</div>
 						</div>
 					))}
 				</div>
 			</div>
 			{/* Book Tour */}
 			<div className="space-y-6">
-				<h2 className="text-4xl font-semibold text-center text-primary">Book Tour</h2>
+				<h2 className="text-4xl font-semibold text-center text-primary">
+					Book Tour
+				</h2>
 				{/* Booking Form */}
 				<form
 					className="w-xl mx-auto space-y-3"
@@ -208,13 +216,15 @@ const ViewTourDetailsPage = () => {
 						<img
 							src={user?.photoURL}
 							alt="Tourist Image"
-							className="size-12 rounded-full"
+							className="size-12 object-cover object-center rounded-full"
 						/>
 					</div>
 					{/* Tourist Name */}
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-zinc-300">Tourist Name</span>
+							<span className="label text-zinc-300">
+								Tourist Name
+							</span>
 							<input
 								type="text"
 								value={user?.displayName}
@@ -226,7 +236,9 @@ const ViewTourDetailsPage = () => {
 					{/* Tourist Email */}
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-zinc-300">Tourist Email</span>
+							<span className="label text-zinc-300">
+								Tourist Email
+							</span>
 							<input
 								type="email"
 								value={user?.email}

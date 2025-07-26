@@ -14,6 +14,7 @@ import MyBookings from "../pages/dashboard/MyBookings";
 import TourGuideApplication from "../pages/dashboard/TourGuideApplication";
 import PostStory from "../pages/dashboard/PostStory";
 import Profile from "../pages/dashboard/Profile";
+import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
 
 const router = createBrowserRouter([
 	{
@@ -53,6 +54,10 @@ const router = createBrowserRouter([
 			{
 				path: "/auth/signup",
 				Component: SignUpPage,
+			},
+			{
+				path: "/auth/reset-password",
+				Component: ResetPasswordPage,
 			},
 		],
 	},

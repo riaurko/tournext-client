@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@200..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Delius&family=Sora:wght@200..800&display=swap");
 @import "tailwindcss";
 @plugin "daisyui" {
 	themes: sunset;
@@ -17,7 +17,7 @@
 } */
 @plugin "daisyui/theme" {
 	name: "sunset";
-	default: true;
+	prefersdark: true;
 	--color-base-100: #12191f;
 	--color-primary: #33bfbf;
 	--color-secondary: #00a8e8;
@@ -29,5 +29,6 @@
 	--color-warning: #eea006;
 }
 @theme {
+	--font-delius: "Delius", cursive;
 	--font-sora: "Sora", Verdana, sans-serif;
 }

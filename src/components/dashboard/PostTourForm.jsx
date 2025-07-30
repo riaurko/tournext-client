@@ -7,6 +7,7 @@ import useAuth from "../../hooks/useAuth";
 import apiClient from "../../services/apiClient";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
+import axios from "axios";
 
 const PostTourForm = () => {
 	// Import necessary functions and states from react-hook-form
@@ -18,9 +19,10 @@ const PostTourForm = () => {
 	} = useForm();
 	const [startDate, setStartDate] = useState(new Date());
 	// Itineraries state
-	const [itineraries, setItineraries] = useState([
-		{ title: "", description: "" },
-	]);
+	const [itineraries, setItineraries] = useState([{ title: "", description: "" }]);
+	// Images state
+	const [thumbnailImage, setThumbnailImage] = useState("");
+	const [galleryImages, setGalleryImages] = useState([]);
 	// Add Itinerary Day
 	const addItineraryDay = () => {
 		setItineraries((prev) => [...prev, { title: "", description: "" }]);
@@ -29,6 +31,35 @@ const PostTourForm = () => {
 	const { user } = useAuth();
 	// Hook to navigate to a route
 	const navigate = useNavigate();
+	const handleSingleImageUpload = async (e) => {
+		const image = e.target.files[0];
+		const formData = new FormData();
+		formData.append("image", image);
+		const uploadURL = `https://api.imgbb.com/1/upload?key=${
+			import.meta.env.VITE_IMGBB_API_KEY
+		}`;
+		const res = await axios.post(uploadURL, formData);
+		setThumbnailImage(res.data.data.url);
+	};
+	const handleMultipleImageUpload = async (e) => {
+		const images = Array.from(e.target.files);
+		if (images.length > 3) {
+			toast.error("You can upload only up to 3 images");
+			e.target.value = "";
+			return;
+		}
+		const uploadURL = `https://api.imgbb.com/1/upload?key=${
+			import.meta.env.VITE_IMGBB_API_KEY
+		}`;
+		const formDataArray = images.map((image) => {
+			const formData = new FormData();
+			formData.append("image", image);
+			return axios.post(uploadURL, formData);
+		});
+		const responses = await Promise.all(formDataArray);
+		const imageUrls = responses.map((res) => res.data.data.url);
+		setGalleryImages(imageUrls);
+	};
 	// Handle Tour Posting
 	const handlePost = (data) => {
 		// Convert data.services.general to Array
@@ -38,13 +69,12 @@ const PostTourForm = () => {
 		// Convert data.tour.price to Number
 		data.tour.price = parseInt(data.tour?.price);
 		// Add extra necessary data
-		data.tour_id = `tn-${crypto.randomUUID().split("-")[0]}`;
+		data.tour_id = `tour-${crypto.randomUUID().split("-")[0]}`;
 		data.posted_at = new Date().toISOString();
 		data.posted_by = user.email;
-		if (data.timing.start_date > data.posted_at)
-			data.tour.status = "upcoming";
-		else if (data.timing.start_date < data.posted_at)
-			data.tour.status = "completed";
+		data.images = { thumbnail: thumbnailImage, gallery: galleryImages };
+		if (data.timing.start_date > data.posted_at) data.tour.status = "upcoming";
+		else if (data.timing.start_date < data.posted_at) data.tour.status = "completed";
 		else data.tour.status = "ongoing";
 		apiClient
 			.post("/tours", data)
@@ -55,10 +85,7 @@ const PostTourForm = () => {
 					setTimeout(() => {
 						navigate(`/tours/details/${data.tour_id}`);
 					}, 2500);
-				} else
-					toast.error(
-						"We couldn't complete the posting. Please try once more."
-					);
+				} else toast.error("We couldn't complete the posting. Please try once more.");
 			})
 			.catch((error) => {
 				console.log(`${error.response?.statusText}: ${error.message}`);
@@ -68,7 +95,7 @@ const PostTourForm = () => {
 	return (
 		<form
 			id="post-tour-form"
-			className="-mt-4 p-6 bg-base-300 rounded-3xl space-y-5"
+			className="space-y-8 rounded-4xl p-6 -mt-4 bg-base-300"
 			onSubmit={handleSubmit(handlePost)}
 		>
 			{/* Tour-related Information */}
@@ -76,9 +103,7 @@ const PostTourForm = () => {
 				{/* Tour Title */}
 				<div className="col-span-3 space-y-1">
 					<label className="input w-full text-[1rem] rounded-lg">
-						<span className="label text-zinc-300 font-medium">
-							Tour Title
-						</span>
+						<span className="label text-zinc-300 font-medium">Tour Title</span>
 						<input
 							type="text"
 							placeholder="e.g: Istanbul Blue Mosque Tour"
@@ -93,9 +118,7 @@ const PostTourForm = () => {
 					</label>
 					{/* Field-Error */}
 					{errors?.tour?.title && (
-						<p className="text-error">
-							{errors.tour?.title?.message}
-						</p>
+						<p className="text-error">{errors.tour?.title?.message}</p>
 					)}
 				</div>
 				{/* Tour Type */}
@@ -110,9 +133,7 @@ const PostTourForm = () => {
 									required: "This information is required",
 								})}
 							/>
-							<span className="font-medium cursor-default">
-								Group
-							</span>
+							<span className="font-medium cursor-default">Group</span>
 						</div>
 						<div className="flex items-center gap-x-2">
 							<input
@@ -123,9 +144,7 @@ const PostTourForm = () => {
 									required: "This information is required",
 								})}
 							/>
-							<span className="font-medium cursor-default">
-								Private
-							</span>
+							<span className="font-medium cursor-default">Private</span>
 						</div>
 						<div className="flex items-center gap-x-2">
 							<input
@@ -136,25 +155,44 @@ const PostTourForm = () => {
 									required: "This information is required",
 								})}
 							/>
-							<span className="font-medium cursor-default">
-								Self-Guided
-							</span>
+							<span className="font-medium cursor-default">Self-Guided</span>
 						</div>
 					</div>
 					{errors?.tour?.type && (
-						<p className="text-error">
-							{errors.tour?.type?.message}
-						</p>
+						<p className="text-error">{errors.tour?.type?.message}</p>
 					)}
 				</div>
 			</div>
 			{/* Images */}
+			<div className="grid grid-cols-3 gap-8">
+				{/* Thumbnail */}
+				<div className="flex flex-col gap-y-1">
+					<span className="text-lg text-zinc-300 font-medium">Thumbnail</span>
+					<input
+						type="file"
+						className="file-input w-sm text-[1rem] text-zinc-200 file:text-zinc-100 file:font-medium file:text-[1rem]"
+						accept=".png,.jpg,.webp,.svg,.psd"
+						onChange={handleSingleImageUpload}
+						required
+					/>
+				</div>
+				{/* Gallery */}
+				<div className="flex flex-col gap-y-1">
+					<span className="text-lg text-zinc-300 font-medium">Gallery</span>
+					<input
+						type="file"
+						className="file-input w-sm text-[1rem] text-zinc-200 file:text-zinc-100 file:font-medium file:text-[1rem]"
+						accept=".png,.jpg,.webp,.svg,.psd"
+						onChange={handleMultipleImageUpload}
+						multiple={true}
+						required
+					/>
+				</div>
+			</div>
 			{/* Short Summary */}
 			<div className="space-y-1">
 				<label>
-					<span className="text-lg text-zinc-300 font-medium">
-						Tour Summary
-					</span>
+					<span className="text-lg text-zinc-300 font-medium">Tour Summary</span>
 					<textarea
 						className="textarea mt-1 w-full resize-none text-[1rem] rounded-lg"
 						rows={2}
@@ -170,9 +208,7 @@ const PostTourForm = () => {
 				</label>
 				{/* Field-Error */}
 				{errors?.tour?.summary && (
-					<p className="text-error">
-						{errors.tour?.summary?.message}
-					</p>
+					<p className="text-error">{errors.tour?.summary?.message}</p>
 				)}
 			</div>
 			{/* Location-related Information */}
@@ -180,9 +216,7 @@ const PostTourForm = () => {
 				{/* Departure Point */}
 				<div className="space-y-1">
 					<label className="input w-full text-[1rem] rounded-lg">
-						<span className="label text-zinc-300 font-medium">
-							Departure Point
-						</span>
+						<span className="label text-zinc-300 font-medium">Departure Point</span>
 						<input
 							type="text"
 							placeholder="e.g: Karatay, Konya, Turkiye"
@@ -197,17 +231,13 @@ const PostTourForm = () => {
 					</label>
 					{/* Field-Error */}
 					{errors?.location?.departure && (
-						<p className="text-error">
-							{errors.location?.departure?.message}
-						</p>
+						<p className="text-error">{errors.location?.departure?.message}</p>
 					)}
 				</div>
 				{/* Destination */}
 				<div className="space-y-1">
 					<label className="input w-full text-[1rem] rounded-lg">
-						<span className="label text-zinc-300 font-medium">
-							Destination
-						</span>
+						<span className="label text-zinc-300 font-medium">Destination</span>
 						<input
 							type="text"
 							placeholder="e.g: Blue Mosque, Istanbul, Turkiye"
@@ -222,9 +252,7 @@ const PostTourForm = () => {
 					</label>
 					{/* Field-Error */}
 					{errors?.location?.destination && (
-						<p className="text-error">
-							{errors.location?.destination?.message}
-						</p>
+						<p className="text-error">{errors.location?.destination?.message}</p>
 					)}
 				</div>
 			</div>
@@ -247,9 +275,7 @@ const PostTourForm = () => {
 				{/* Duration */}
 				<div className="space-y-1">
 					<label className="input w-full text-[1rem] rounded-lg">
-						<span className="label text-zinc-300 font-medium">
-							Duration
-						</span>
+						<span className="label text-zinc-300 font-medium">Duration</span>
 						<input
 							type="text"
 							placeholder="e.g: 2 days"
@@ -264,9 +290,7 @@ const PostTourForm = () => {
 					</label>
 					{/* Field-Error */}
 					{errors?.timing?.duration && (
-						<p className="text-error">
-							{errors.timing?.duration?.message}
-						</p>
+						<p className="text-error">{errors.timing?.duration?.message}</p>
 					)}
 				</div>
 			</div>
@@ -275,9 +299,7 @@ const PostTourForm = () => {
 				{/* Meals */}
 				<div>
 					<label className="w-full text-[1rem] space-y-2">
-						<span className="label text-zinc-300 font-medium text-lg">
-							Meals
-						</span>
+						<span className="label text-zinc-300 font-medium text-lg">Meals</span>
 						<div className="flex items-center gap-x-4">
 							<div className="flex items-center gap-x-2">
 								<input
@@ -285,13 +307,10 @@ const PostTourForm = () => {
 									value="snacks"
 									className="checkbox checkbox-accent"
 									{...register("services.meals", {
-										required:
-											"This information is required",
+										required: "This information is required",
 									})}
 								/>
-								<span className="font-medium cursor-default">
-									Snacks
-								</span>
+								<span className="font-medium cursor-default">Snacks</span>
 							</div>
 							<div className="flex items-center gap-x-2">
 								<input
@@ -299,13 +318,10 @@ const PostTourForm = () => {
 									value="breakfast"
 									className="checkbox checkbox-accent "
 									{...register("services.meals", {
-										required:
-											"This information is required",
+										required: "This information is required",
 									})}
 								/>
-								<span className="font-medium cursor-default">
-									Breakfast
-								</span>
+								<span className="font-medium cursor-default">Breakfast</span>
 							</div>
 							<div className="flex items-center gap-x-2">
 								<input
@@ -313,13 +329,10 @@ const PostTourForm = () => {
 									value="lunch"
 									className="checkbox checkbox-accent "
 									{...register("services.meals", {
-										required:
-											"This information is required",
+										required: "This information is required",
 									})}
 								/>
-								<span className="font-medium cursor-default">
-									Lunch
-								</span>
+								<span className="font-medium cursor-default">Lunch</span>
 							</div>
 							<div className="flex items-center gap-x-2">
 								<input
@@ -327,29 +340,22 @@ const PostTourForm = () => {
 									value="dinner"
 									className="checkbox checkbox-accent "
 									{...register("services.meals", {
-										required:
-											"This information is required",
+										required: "This information is required",
 									})}
 								/>
-								<span className="font-medium cursor-default">
-									Dinner
-								</span>
+								<span className="font-medium cursor-default">Dinner</span>
 							</div>
 						</div>
 					</label>
 					{/* Field-Error */}
 					{errors?.services?.meals && (
-						<p className="mt-2 text-error">
-							{errors.services?.meals?.message}
-						</p>
+						<p className="mt-2 text-error">{errors.services?.meals?.message}</p>
 					)}
 				</div>
 				{/* Services */}
 				<div className="space-y-1">
 					<label>
-						<span className="text-lg text-zinc-300 font-medium">
-							Services
-						</span>
+						<span className="text-lg text-zinc-300 font-medium">Services</span>
 						<textarea
 							className="textarea mt-1 w-full resize-none text-[1rem] rounded-lg"
 							rows={3}
@@ -365,18 +371,14 @@ const PostTourForm = () => {
 					</label>
 					{/* Field-Error */}
 					{errors?.services?.general && (
-						<p className="text-error">
-							{errors.services?.general?.message}
-						</p>
+						<p className="text-error">{errors.services?.general?.message}</p>
 					)}
 				</div>
 			</div>
 			{/* Tour Price */}
 			<div className="space-y-1">
 				<label className="input w-1/4 text-[1rem] rounded-lg">
-					<span className="label text-zinc-300 font-medium">
-						Tour Price
-					</span>
+					<span className="label text-zinc-300 font-medium">Tour Price</span>
 					<input
 						type="number"
 						step={5}
@@ -401,9 +403,7 @@ const PostTourForm = () => {
 			<div className="grid grid-cols-4 gap-8">
 				{/* Itinerary */}
 				<div className="col-span-3 space-y-4">
-					<h6 className="text-lg font-medium text-zinc-300">
-						Tour Itinerary
-					</h6>
+					<h6 className="text-lg font-medium text-zinc-300">Tour Itinerary</h6>
 					{itineraries.map((itinerary, index) => (
 						<div
 							key={index}
@@ -418,12 +418,10 @@ const PostTourForm = () => {
 									type="text"
 									placeholder="e.g: Go to Ankara and visit Ankara Castle"
 									{...register(`itinerary.${index}.title`, {
-										required:
-											"This information is required",
+										required: "This information is required",
 										maxLength: {
 											value: 150,
-											message:
-												"Maximum length is 150 characters",
+											message: "Maximum length is 150 characters",
 										},
 									})}
 								/>
@@ -437,18 +435,13 @@ const PostTourForm = () => {
 									className="col-span-6 textarea mt-1 w-full resize-none text-[1rem] rounded-lg"
 									rows={3}
 									placeholder="e.g: We'll go to Ankara. And we'll rest till evening. Then we'll visit Ankara Castle in evening. After wandering around there, we'll go to sleep at night."
-									{...register(
-										`itinerary.${index}.description`,
-										{
-											required:
-												"This information is required",
-											maxLength: {
-												value: 350,
-												message:
-													"Maximum length is 350 characters",
-											},
-										}
-									)}
+									{...register(`itinerary.${index}.description`, {
+										required: "This information is required",
+										maxLength: {
+											value: 350,
+											message: "Maximum length is 350 characters",
+										},
+									})}
 								/>
 							</label>
 						</div>

@@ -46,10 +46,9 @@ const GetApp = () => {
 				<h1 className="text-5xl font-semibold">Travel with our App</h1>
 				{/* Sub-text */}
 				<p className="text-balance text-zinc-200">
-					Book your tours anywhere (while outside or sitting or lying
-					on bed) and anytime with our comprehensive mobile app. We're
-					improving it weekly. Download our app on both Android and
-					iOS devices using the links below.
+					Book your tours anywhere (while outside or sitting or lying on bed) and
+					anytime with our comprehensive mobile app. We're improving it weekly.
+					Download our app on both Android and iOS devices using the links below.
 				</p>
 				{/* App Download Buttons */}
 				<div className="flex justify-end items-center gap-4">

@@ -21,15 +21,14 @@ const ViewToursPage = () => {
 				</h2>
 				{/* Subtext */}
 				<p className="text-zinc-300 text-center">
-					View and book our next-level tours with smart guide and nice
-					services.
+					View and book our next-level tours with smart guide and nice services.
 				</p>
 			</div>
 			{/* Display Tours in Masonry Grid layout */}
 			<div className="flex flex-wrap justify-center gap-6">
 				{tours?.map((tour) => (
 					<TourCard
-						key={tour._id}
+						key={tour.tour_id}
 						tourData={tour}
 					/>
 				))}

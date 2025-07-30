@@ -1,11 +1,11 @@
 import { createBrowserRouter } from "react-router";
 import RootLayout from "../layouts/RootLayout";
 import HomePage from "../pages/HomePage";
-import AboutUsPage from "../pages/AboutUsPage";
 import AuthLayout from "../layouts/AuthLayout";
 import LoginPage from "../pages/auth/LoginPage";
 import SignUpPage from "../pages/auth/SignUpPage";
-import PostTourPage from "../pages/dashboard/PostTourPage";
+import PostTourPage from "../pages/tours/PostTourPage";
+import AboutUsPage from "../pages/AboutUsPage";
 import ViewToursPage from "../pages/tours/ViewToursPage";
 import ViewTourDetailsPage from "../pages/tours/ViewTourDetailsPage";
 import ViewStoriesPage from "../pages/stories/ViewStoriesPage";
@@ -14,7 +14,12 @@ import MyBookings from "../pages/dashboard/MyBookings";
 import TourGuideApplication from "../pages/dashboard/TourGuideApplication";
 import PostStory from "../pages/dashboard/PostStory";
 import Profile from "../pages/dashboard/Profile";
+import ManageUsers from "../pages/dashboard/ManageUsers";
+import ManageCandidates from "../pages/dashboard/ManageCandidates";
 import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
+import ManageStories from "../pages/dashboard/ManageStories";
+import MyAssignedTours from "../pages/dashboard/MyAssignedTours";
+import Dashboard from "../pages/dashboard/Dashboard";
 
 const router = createBrowserRouter([
 	{
@@ -66,24 +71,44 @@ const router = createBrowserRouter([
 		Component: DashboardLayout,
 		children: [
 			{
+				path: "/dashboard",
+				Component: Dashboard,
+			},
+			{
 				path: "/profile",
 				Component: Profile,
 			},
 			{
-				path: "/dashboard/tour-guide-application",
-				Component: TourGuideApplication,
+				path: "/dashboard/users",
+				Component: ManageUsers,
 			},
 			{
 				path: "/dashboard/tours/post",
 				Component: PostTourPage,
 			},
 			{
-				path: "/dashboard/stories/post",
-				Component: PostStory,
+				path: "/dashboard/tours/assigned",
+				Component: MyAssignedTours,
 			},
 			{
 				path: "/dashboard/my-bookings",
 				Component: MyBookings,
+			},
+			{
+				path: "/dashboard/stories/post",
+				Component: PostStory,
+			},
+			{
+				path: "/dashboard/stories",
+				Component: ManageStories,
+			},
+			{
+				path: "/dashboard/candidates",
+				Component: ManageCandidates,
+			},
+			{
+				path: "/dashboard/tour-guide-application",
+				Component: TourGuideApplication,
 			},
 		],
 	},

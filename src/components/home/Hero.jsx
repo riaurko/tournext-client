@@ -10,7 +10,7 @@ import { motion } from "motion/react";
 
 const Hero = () => {
 	return (
-		<motion.section
+		<section
 			id="hero"
 			role="banner"
 			className="space-y-4 lg:space-y-6"
@@ -51,11 +51,10 @@ const Hero = () => {
 			</motion.h1>
 			{/* Sub-text */}
 			<p className="max-sm:text-sm max-w-6xl mx-auto text-center">
-				Whether you're a traveler or a tour guide, TourNext provides a
-				scalable system. Travelers can explore & book a tour, track
-				his/her bookings. Tour Guides can publish & manage a tour, track
-				& approve traveler's bookings. The automated and flexible
-				journey – is provided by us.
+				Whether you're a traveler or a tour guide, TourNext provides a scalable system.
+				Travelers can explore & book a tour, track his/her bookings. Tour Guides can
+				publish & manage a tour, track & approve traveler's bookings. The automated and
+				flexible journey – is provided by us.
 			</p>
 			{/* Call To Action */}
 			<div className="text-center animate-bounce">
@@ -126,7 +125,7 @@ const Hero = () => {
 					</div>
 				</Carousel>
 			</motion.div>
-		</motion.section>
+		</section>
 	);
 };
 

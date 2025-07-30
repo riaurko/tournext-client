@@ -4,8 +4,8 @@ import "./NavBar.css";
 import { TbBrandGithub, TbMenu2 } from "react-icons/tb";
 import { useState } from "react";
 import useAuth from "../hooks/useAuth";
-import { motion } from "motion/react";
 import toast from "react-hot-toast";
+import { motion } from "motion/react";
 
 const NavBar = () => {
 	const [isShowMenu, setIsShowMenu] = useState(false);
@@ -21,9 +21,7 @@ const NavBar = () => {
 			})
 			.catch((error) => {
 				console.log(`${error?.message} [${error?.code}]`);
-				toast.error(
-					"Couldn't logout from account. Please try once more?"
-				);
+				toast.error("Couldn't logout from account. Please try once more?");
 			});
 	};
 	return (
@@ -228,14 +226,12 @@ const NavBar = () => {
 									<img
 										src={user.photoURL}
 										alt="User Image"
-										className="size-10 border border-accent object-cover object-center rounded-full"
+										className="size-10 border border-accent rounded-full object-cover object-center"
 										referrerPolicy="no-referrer"
 									/>
 								) : (
-									<div className="size-10 text-2xl bg-neutral  text-neutral-content border border-accent rounded-full grid place-items-center cursor-pointer">
-										{user?.displayName
-											?.charAt(0)
-											.toUpperCase() || "?"}
+									<div className="size-10 text-2xl bg-neutral text-neutral-content border border-accent rounded-full grid place-items-center cursor-pointer">
+										{user?.displayName?.charAt(0).toUpperCase() || "?"}
 									</div>
 								)}
 							</button>
@@ -257,15 +253,13 @@ const NavBar = () => {
 								<li>
 									<Link to="/dashboard">Dashboard</Link>
 								</li>
-								<li>
-									<button
-										type="button"
-										className="m-2 btn btn-accent btn-outline w-fit text-[1rem] rounded-md"
-										onClick={handleLogout}
-									>
-										Logout
-									</button>
-								</li>
+								<button
+									type="button"
+									className="m-2 btn btn-accent btn-outline w-fit text-[1rem] rounded-md"
+									onClick={handleLogout}
+								>
+									Logout
+								</button>
 							</ul>
 						</div>
 					)}

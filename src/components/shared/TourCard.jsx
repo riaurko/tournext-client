@@ -9,7 +9,7 @@ const TourCard = ({ tourData }) => {
 		.join("-");
 	return (
 		<div className="w-sm h-full bg-base-300 border border-accent/75 rounded-3xl">
-			{/* Thumbnail Image as Overlay Background */}
+			{/* Thumbnail Image */}
 			<img
 				src={images?.thumbnail}
 				alt="Thumbnail Image"
@@ -62,14 +62,13 @@ const TourCard = ({ tourData }) => {
 				</p>
 				{/* Trip Price */}
 				<p>
-					<span className="badge badge-outline badge-neutral">
-						${tour?.price}
-					</span>{" "}
+					<span className="badge badge-outline badge-neutral">${tour?.price}</span>{" "}
 					per person
 				</p>
 				{/* View Details button-link */}
 				<Link
 					to={`/tours/details/${tourId}`}
+					target="_blank"
 					className="self-end"
 				>
 					<button

@@ -36,9 +36,7 @@ const StoryCard = ({ storyData }) => {
 				{/* Title */}
 				<h6 className="text-lg font-medium text-center">{title}</h6>
 				{/* Description */}
-				<p className="text-sm text-zinc-200 text-center text-balance">
-					{description}
-				</p>
+				<p className="text-sm text-zinc-200 text-center text-balance">{description}</p>
 				{/* Gallery */}
 				<div className="flex flex-col gap-y-1 mt-4">
 					{gallery.map((image) => (

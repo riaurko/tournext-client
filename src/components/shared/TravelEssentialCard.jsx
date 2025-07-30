@@ -16,26 +16,17 @@ const TravelEssentialCard = ({ essentialData }) => {
 				</h6>
 				<h4 className="mb-4 text-2xl font-semibold">{name}</h4>
 				<p className="font-medium">
-					Brand:{" "}
-					<span className="badge badge-outline badge-accent">
-						{brand}
-					</span>
+					Brand: <span className="badge badge-outline badge-accent">{brand}</span>
 				</p>
 				<p className="font-medium">
 					Category:{" "}
-					<span className="badge badge-outline badge-accent">
-						{category}
-					</span>
+					<span className="badge badge-outline badge-accent">{category}</span>
 				</p>
 				<p className="font-medium">
-					Price:{" "}
-					<span className="badge badge-outline badge-accent">
-						${price}
-					</span>
+					Price: <span className="badge badge-outline badge-accent">${price}</span>
 				</p>
 				<p className="font-medium flex items-center gap-x-1.5">
-					<span className="text-accent font-semibold">{sold}</span>{" "}
-					Sold
+					<span className="text-accent font-semibold">{sold}</span> Sold
 				</p>
 			</div>
 		</div>

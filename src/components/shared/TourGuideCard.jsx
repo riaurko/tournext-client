@@ -1,8 +1,7 @@
 import { Link } from "react-router";
 
 const TourGuideCard = ({ tourGuideData }) => {
-	const { guideId, profilePicture, fullName, email, gender, languages } =
-		tourGuideData;
+	const { guideId, profilePicture, fullName, email, gender, languages } = tourGuideData;
 	return (
 		<div className="w-sm lg:w-md h-full p-5 bg-base-300 border border-accent/75 rounded-2xl space-y-5">
 			{/* Profile Picture & Full Name */}
@@ -26,15 +25,12 @@ const TourGuideCard = ({ tourGuideData }) => {
 				</p>
 				{/* Email */}
 				<p className="flex items-center gap-x-2 font-medium text-lg">
-					Email:{" "}
-					<span className="badge badge-accent badge-outline h-7">
-						{email}
-					</span>
+					Email: <span className="badge badge-accent badge-outline h-7">{email}</span>
 				</p>
 				{/* Languages */}
-				<div className="flex items-center gap-x-2 font-medium text-lg">
+				<p className="flex items-center gap-x-2 font-medium text-lg">
 					Languages:{" "}
-					<div className="flex flex-wrap gap-1">
+					<span className="flex flex-wrap gap-1">
 						{languages.map((language) => (
 							<span
 								key={language}
@@ -44,8 +40,8 @@ const TourGuideCard = ({ tourGuideData }) => {
 								{language.slice(1)}
 							</span>
 						))}
-					</div>
-				</div>
+					</span>
+				</p>
 				{/* View Details button-link */}
 				<Link
 					to={`/profile/${guideId}`}

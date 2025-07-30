@@ -15,13 +15,19 @@ const SignUpPage = () => {
 	const { signUpWithEmailAndPassword, updateUserProfile } = useAuth();
 	const navigate = useNavigate();
 	const handleSignUp = (data) => {
-		const { full_name, picture_url, email, password } = data;
-		data.role = "Tourist";
-		data.userId = `user-${crypto.randomUUID().split("-")[0]}`;
+		const { full_name, picture_url, email, password, tagline } = data;
+		const cleanedData = {
+			user_id: `user-${crypto.randomUUID().split("-")[0]}`,
+			full_name,
+			picture: picture_url,
+			email,
+			role: "Tourist",
+			tagline,
+		};
 		signUpWithEmailAndPassword(email, password)
 			.then((authCredentials) => {
 				updateUserProfile(full_name, picture_url).then((result) => {
-					apiClient.post("/users", data).then((res) => {
+					apiClient.post("/users", cleanedData).then((res) => {
 						if (res.data.insertedId) {
 							reset();
 							toast.success("Account created successfully");
@@ -30,7 +36,7 @@ const SignUpPage = () => {
 							}, 2500);
 						} else {
 							toast.error(
-								"Couldn't create & save account. Please try once more."
+								"Couldn't create & save account. Please try once more.",
 							);
 						}
 					});
@@ -51,12 +57,8 @@ const SignUpPage = () => {
 				id="signup-head"
 				className="space-y-1"
 			>
-				<h2 className="text-4xl font-semibold text-primary">
-					Greetings
-				</h2>
-				<p className="font-medium text-zinc-300">
-					Create Account with TourNext
-				</p>
+				<h2 className="text-4xl font-semibold text-primary">Greetings</h2>
+				<p className="font-medium text-zinc-300">Create Account with TourNext</p>
 			</div>
 			<div
 				id="signup-body"
@@ -69,9 +71,7 @@ const SignUpPage = () => {
 				>
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-neutral-300">
-								Full Name
-							</span>
+							<span className="label text-neutral-300">Full Name</span>
 							<input
 								type="text"
 								placeholder="Toor Next"
@@ -81,16 +81,12 @@ const SignUpPage = () => {
 							/>
 						</label>
 						{errors.full_name && (
-							<p className="text-error">
-								{errors.full_name.message}
-							</p>
+							<p className="text-error">{errors.full_name.message}</p>
 						)}
 					</div>
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-neutral-300">
-								Profile Picture
-							</span>
+							<span className="label text-neutral-300">Profile Picture</span>
 							<input
 								type="url"
 								placeholder="Profile Picture URL"
@@ -100,16 +96,12 @@ const SignUpPage = () => {
 							/>
 						</label>
 						{errors.picture_url && (
-							<p className="text-error">
-								{errors.picture_url.message}
-							</p>
+							<p className="text-error">{errors.picture_url.message}</p>
 						)}
 					</div>
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-neutral-300">
-								Tagline
-							</span>
+							<span className="label text-neutral-300">Tagline</span>
 							<input
 								type="text"
 								placeholder="A dialogue by you or you love."
@@ -117,23 +109,18 @@ const SignUpPage = () => {
 									required: "Tagline is required",
 									maxLength: {
 										value: 100,
-										message:
-											"Maximum length is 100 characters",
+										message: "Maximum length is 100 characters",
 									},
 								})}
 							/>
 						</label>
 						{errors.tagline && (
-							<p className="text-error">
-								{errors.tagline.message}
-							</p>
+							<p className="text-error">{errors.tagline.message}</p>
 						)}
 					</div>
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-neutral-300">
-								Email
-							</span>
+							<span className="label text-neutral-300">Email</span>
 							<input
 								type="email"
 								placeholder="you@example.com"
@@ -146,15 +133,11 @@ const SignUpPage = () => {
 								})}
 							/>
 						</label>
-						{errors.email && (
-							<p className="text-error">{errors.email.message}</p>
-						)}
+						{errors.email && <p className="text-error">{errors.email.message}</p>}
 					</div>
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-neutral-300">
-								Password
-							</span>
+							<span className="label text-neutral-300">Password</span>
 							<input
 								type="password"
 								placeholder="••••••••••••"
@@ -174,18 +157,14 @@ const SignUpPage = () => {
 											/[0-9]/.test(value) ||
 											"Password must contain at least 1 digit",
 										hasSymbol: (value) =>
-											/[!@#$%^&*.;'"<>`~\\/]/.test(
-												value
-											) ||
+											/[!@#$%^&*.;'"<>`~\\/]/.test(value) ||
 											"Password must contain at least 1 symbol",
 									},
 								})}
 							/>
 						</label>
 						{errors.password && (
-							<p className="text-error">
-								{errors.password.message}
-							</p>
+							<p className="text-error">{errors.password.message}</p>
 						)}
 					</div>
 					<button

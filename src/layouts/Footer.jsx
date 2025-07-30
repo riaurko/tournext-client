@@ -42,8 +42,7 @@ const Footer = () => {
 				<Logo />
 				{/* Slogan */}
 				<p className="text-center text-balance">
-					Explore Smarter, Travel Nicer. Next-Level Tourism starts
-					here.
+					Explore Smarter, Travel Nicer. Next-Level Tourism starts here.
 				</p>
 			</div>
 			{/* A horizontal divider */}
@@ -92,7 +91,7 @@ const Footer = () => {
 						{/* 'Community' link */}
 						<li>
 							<Link
-								to="/stories"
+								to="/community"
 								className="hover:text-accent hover:underline hover:underline-offset-2 transition-colors"
 							>
 								Community

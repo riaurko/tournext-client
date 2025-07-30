@@ -1,9 +1,11 @@
 import { useParams } from "react-router";
 import apiClient from "../../services/apiClient";
 import { useQuery } from "@tanstack/react-query";
-import { TbArrowBigRightLineFilled } from "react-icons/tb";
+import { TbArrowBigRightLineFilled, TbCalendarDue } from "react-icons/tb";
 import { useForm } from "react-hook-form";
 import useAuth from "../../hooks/useAuth";
+import DatePicker from "react-datepicker";
+import { useState } from "react";
 
 const ViewTourDetailsPage = () => {
 	// Get tour_id from route parameters
@@ -13,6 +15,14 @@ const ViewTourDetailsPage = () => {
 		queryKey: ["tour-details", tour_id],
 		queryFn: async () => {
 			const res = await apiClient.get(`/tours/${tour_id}`);
+			return res.data;
+		},
+	});
+	// Fetch tour guides
+	const { data: tourGuides } = useQuery({
+		queryKey: ["tour-guides"],
+		queryFn: async () => {
+			const res = await apiClient.get("/tour-guides?status=accepted");
 			return res.data;
 		},
 	});
@@ -35,6 +45,7 @@ const ViewTourDetailsPage = () => {
 		services,
 		itinerary,
 	} = tourData || {};
+	const [tourDate, setTourDate] = useState(new Date());
 	// Handle tour booking
 	const handleBooking = (data) => {
 		console.log(data);
@@ -51,7 +62,10 @@ const ViewTourDetailsPage = () => {
 			{/* Image Gallery */}
 			<div className="flex flex-wrap justify-center gap-2">
 				{images?.gallery?.map((image, index) => (
-					<div className="w-sm aspect-[4/3] rounded-lg">
+					<div
+						key={index}
+						className="w-sm aspect-[4/3] rounded-lg"
+					>
 						<img
 							src={image}
 							alt={`Gallery Image ${index}`}
@@ -74,13 +88,9 @@ const ViewTourDetailsPage = () => {
 				{/* Core Information */}
 				<div className="space-y-4">
 					{/* Title */}
-					<h2 className="text-4xl font-semibold text-primary">
-						{tour?.title}
-					</h2>
+					<h2 className="text-4xl font-semibold text-primary">{tour?.title}</h2>
 					{/* Summary */}
-					<p className="text-lg text-zinc-200 max-w-5xl">
-						{tour?.summary}
-					</p>
+					<p className="text-lg text-zinc-200 max-w-5xl">{tour?.summary}</p>
 					{/* Key Information Points */}
 					<div className="max-w-5/6 flex flex-wrap items-center gap-x-8 gap-y-2 font-medium">
 						{/* Tour Type */}
@@ -156,7 +166,10 @@ const ViewTourDetailsPage = () => {
 							<p className="font-medium">Services</p>
 							<div className="flex flex-wrap gap-1 font-medium">
 								{services?.general?.map((service) => (
-									<span className="badge badge-neutral h-7 text-[1rem]">
+									<span
+										key={service}
+										className="badge badge-neutral h-7 text-[1rem]"
+									>
 										{service.trim()}
 									</span>
 								))}
@@ -167,7 +180,10 @@ const ViewTourDetailsPage = () => {
 							<p className="font-medium">Meals</p>
 							<div className="flex flex-wrap gap-1 font-medium">
 								{services?.meals?.map((meal) => (
-									<span className="badge badge-neutral h-7 text-[1rem]">
+									<span
+										key={meal}
+										className="badge badge-neutral h-7 text-[1rem]"
+									>
 										{meal[0].toUpperCase()}
 										{meal.slice(1)}
 									</span>
@@ -181,7 +197,10 @@ const ViewTourDetailsPage = () => {
 			<div className="lg:w-6xl mx-12">
 				<div className="join join-vertical bg-base-200 w-full">
 					{itinerary?.map((dayInfo, dayNumber) => (
-						<div className="collapse collapse-arrow join-item border border-accent/20">
+						<div
+							key={dayNumber}
+							className="collapse collapse-arrow join-item border border-accent/20"
+						>
 							{/* Toggle Open-Close state */}
 							<input
 								type="radio"
@@ -193,18 +212,16 @@ const ViewTourDetailsPage = () => {
 								</span>
 								<h6>{dayInfo.title}</h6>
 							</div>
-							<div className="collapse-content">
-								{dayInfo.description}
-							</div>
+							<div className="collapse-content">{dayInfo.description}</div>
 						</div>
 					))}
 				</div>
 			</div>
+			{/* Tour Guides */}
+
 			{/* Book Tour */}
 			<div className="space-y-6">
-				<h2 className="text-4xl font-semibold text-center text-primary">
-					Book Tour
-				</h2>
+				<h2 className="text-4xl font-semibold text-center text-primary">Book Tour</h2>
 				{/* Booking Form */}
 				<form
 					className="w-xl mx-auto space-y-3"
@@ -222,9 +239,7 @@ const ViewTourDetailsPage = () => {
 					{/* Tourist Name */}
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-zinc-300">
-								Tourist Name
-							</span>
+							<span className="label text-zinc-300">Tourist Name</span>
 							<input
 								type="text"
 								value={user?.displayName}
@@ -236,15 +251,48 @@ const ViewTourDetailsPage = () => {
 					{/* Tourist Email */}
 					<div className="validated-input space-y-1">
 						<label className="input w-full text-[1rem] rounded-lg">
-							<span className="label text-zinc-300">
-								Tourist Email
-							</span>
+							<span className="label text-zinc-300">Tourist Email</span>
 							<input
 								type="email"
 								value={user?.email}
 								readOnly={true}
 								{...register("tourist_email")}
 							/>
+						</label>
+					</div>
+					{/* Tour Price */}
+					<div className="validated-input space-y-1">
+						<label className="input w-full text-[1rem] rounded-lg">
+							<span className="label text-zinc-300">Tour Price</span>
+							<input
+								type="number"
+								value={tour?.price}
+								readOnly={true}
+								{...register("tour_price")}
+							/>
+						</label>
+					</div>
+					{/* Tour Date */}
+					<div className="validated-input space-y-1">
+						<label className="input relative w-full text-[1rem] rounded-lg">
+							<DatePicker
+								showIcon
+								icon={
+									<TbCalendarDue className="text-[22px] absolute -top-2 -left-3 cursor-default" />
+								}
+								className="!pr-0 !py-0 !pl-6 !scheme-dark"
+								selected={tourDate}
+								onChange={(date) => setTourDate(date)}
+								name="tour_date"
+								required={true}
+							/>
+						</label>
+					</div>
+					{/* Tour Guide */}
+					<div className="validated-input space-y-1">
+						<label className="select w-full text-[1rem] rounded-lg">
+							<span className="label text-zinc-300">Tour Guide</span>
+							<select></select>
 						</label>
 					</div>
 					{/* Submit Form */}

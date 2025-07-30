@@ -1,7 +1,18 @@
-import OurTourGuides from "./OurTourGuides";
+import { useQuery } from "@tanstack/react-query";
+import apiClient from "../../services/apiClient";
+import TourCard from "../shared/TourCard";
 import OurTours from "./OurTours";
+import OurTourGuides from "./OurTourGuides";
 
 const TourInsights = () => {
+	// Fetch random tours data
+	const { data: tours } = useQuery({
+		queryKey: ["random-tours"],
+		queryFn: async () => {
+			const res = await apiClient.get("/tours?random=4");
+			return res.data;
+		},
+	});
 	return (
 		<section
 			id="tour-insights-section"
@@ -14,8 +25,8 @@ const TourInsights = () => {
 				</h2>
 				{/* Section Subtext */}
 				<p className="text-zinc-200">
-					Meet with some of our next-level tours and professional tour
-					guides – totally travel insights.
+					Meet with some of our next-level tours and professional tour guides –
+					totally travel insights.
 				</p>
 			</div>
 			{/* Tabs */}

@@ -42,9 +42,9 @@ const Overview = () => {
 					Next-Level Abilities for Travelers & Tour Guides
 				</h2>
 				<p className="max-w-4xl">
-					TourNext connects travelers and tour guides through a
-					automated & scalable system. From booking to tracking tours,
-					every step is flexible and automated.
+					TourNext connects travelers and tour guides through a automated & scalable
+					system. From booking to tracking tours, every step is flexible and
+					automated.
 				</p>
 				<Link
 					to="/src/assets/overview/overview-full-video.mp4"

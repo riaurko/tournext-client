@@ -23,19 +23,22 @@ const PostStoryForm = () => {
 		data.poster_email = user?.email;
 		data.poster_name = user?.displayName;
 		data.images = { thumbnail: thumbnailImage, gallery: galleryImages };
-		console.log(data);
 		apiClient
 			.post("/stories", data)
 			.then((res) => {
 				if (res.data?.insertedId) {
 					toast.success("Your story is posted successfully");
 				} else {
-					toast.error("We couldn't complete the posting. Please try once more.");
+					toast.error(
+						"We couldn't complete the posting. Please try once more."
+					);
 				}
 			})
 			.catch((error) => {
 				console.log(`${error.response?.statusText}: ${error.message}`);
-				toast.error("We couldn't post the story. Please try once more.");
+				toast.error(
+					"We couldn't post the story. Please try once more."
+				);
 			});
 	};
 	const handleSingleImageUpload = async (e) => {
@@ -76,7 +79,9 @@ const PostStoryForm = () => {
 			{/* Story Title */}
 			<div className="space-y-1">
 				<label className="input w-full text-[1rem] rounded-lg">
-					<span className="label text-zinc-300 font-medium">Title</span>
+					<span className="label text-zinc-300 font-medium">
+						Title
+					</span>
 					<input
 						type="text"
 						placeholder="e.g: Switzerland Forest Adventure"
@@ -90,12 +95,16 @@ const PostStoryForm = () => {
 					/>
 				</label>
 				{/* Field-Error */}
-				{errors?.title && <p className="text-error">{errors.title.message}</p>}
+				{errors?.title && (
+					<p className="text-error">{errors.title.message}</p>
+				)}
 			</div>
 			{/* Story Description */}
 			<div className="space-y-1">
 				<label>
-					<span className="text-lg text-zinc-300 font-medium">Description</span>
+					<span className="text-lg text-zinc-300 font-medium">
+						Description
+					</span>
 					<textarea
 						className="textarea mt-1 w-full resize-none text-[1rem] rounded-lg"
 						rows={2}
@@ -116,7 +125,9 @@ const PostStoryForm = () => {
 			</div>
 			{/* Thumbnail Image */}
 			<div className="flex flex-col gap-y-1">
-				<span className="text-zinc-300 font-medium">Thumbnail Image</span>
+				<span className="text-zinc-300 font-medium">
+					Thumbnail Image
+				</span>
 				<input
 					type="file"
 					className="file-input w-96 text-[1rem] text-zinc-200 file:text-zinc-100 file:font-medium file:text-[1rem]"
@@ -127,7 +138,9 @@ const PostStoryForm = () => {
 			</div>
 			{/* Gallery Images */}
 			<div className="flex flex-col gap-y-1">
-				<span className="text-zinc-300 font-medium">Gallery Images</span>
+				<span className="text-zinc-300 font-medium">
+					Gallery Images
+				</span>
 				<input
 					type="file"
 					className="file-input w-96 text-[1rem] text-zinc-200 file:text-zinc-100 file:font-medium file:text-[1rem]"
